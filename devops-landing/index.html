@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevOps Solutions — Build. Deploy. Scale.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FBFBFA;
+      --surface: #FFFFFF;
+      --border: #EAEAEA;
+      --text: #111111;
+      --text-secondary: #787774;
+      --accent-red: #9F2F2D;
+      --accent-blue: #1F6C9F;
+      --accent-green: #346538;
+      --accent-yellow: #956400;
+      --bg-red: #FDEBEC;
+      --bg-blue: #E1F3FE;
+      --bg-green: #EDF3EC;
+      --bg-yellow: #FBF3DB;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'SF Pro Display', 'Helvetica Neue', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(251, 251, 250, 0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+    }
+
+    .logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--text-secondary);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    nav a {
+      font-size: 14px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .cta-btn {
+      background: var(--text);
+      color: var(--surface);
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-size: 14px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .cta-btn:hover {
+      background: #333;
+      transform: scale(0.98);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 180px 0 120px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(40px, 7vw, 72px);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      max-width: 800px;
+      margin: 0 auto 24px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: var(--text-secondary);
+      max-width: 540px;
+      margin: 0 auto 40px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+    }
+
+    .btn {
+      padding: 14px 28px;
+      border-radius: 6px;
+      font-size: 15px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: var(--surface);
+    }
+
+    .btn-primary:hover {
+      background: #333;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--text);
+    }
+
+    /* Bento Grid */
+    .services {
+      padding: 80px 0;
+    }
+
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 32px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin-bottom: 48px;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .bento-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .bento-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .bento-card:hover {
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .bento-card.large {
+      grid-column: span 2;
+    }
+
+    .bento-card.tall {
+      grid-row: span 2;
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 24px;
+    }
+
+    .card-icon.blue { background: var(--bg-blue); color: var(--accent-blue); }
+    .card-icon.green { background: var(--bg-green); color: var(--accent-green); }
+    .card-icon.red { background: var(--bg-red); color: var(--accent-red); }
+    .card-icon.yellow { background: var(--bg-yellow); color: var(--accent-yellow); }
+
+    .bento-card h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .bento-card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .card-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Stats */
+    .stats {
+      padding: 80px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      text-align: center;
+    }
+
+    .stat-item h4 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 48px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .stat-item p {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* Workflow */
+    .workflow {
+      padding: 120px 0;
+    }
+
+    .workflow-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+      margin-top: 64px;
+    }
+
+    .step {
+      position: relative;
+    }
+
+    .step-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .step h3 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .step p {
+      font-size: 15px;
+      color: var(--text-secondary);
+    }
+
+    /* Footer */
+    footer {
+      padding: 80px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      font-size: 14px;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    .footer-copy {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .bento-grid {
+        grid-template-columns: 1fr;
+      }
+      .bento-card.large {
+        grid-column: span 1;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .workflow-steps {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .header-inner nav {
+        display: none;
+      }
+      .hero {
+        padding: 140px 0 80px;
+      }
+      .hero-btns {
+        flex-direction: column;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .footer-inner {
+        flex-direction: column;
+        gap: 24px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a href="#" class="logo">devops<span>.</span></a>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#workflow">How it works</a>
+        <a href="#contact" class="cta-btn">Get started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>Infrastructure that scales with you</h1>
+        <p>We build reliable, automated DevOps pipelines so you can focus on shipping code — not fighting servers.</p>
+        <div class="hero-btns">
+          <a href="#contact" class="btn btn-primary">Start your project</a>
+          <a href="#services" class="btn btn-secondary">Explore services</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <p class="section-label">What we do</p>
+        <h2 class="section-title">End-to-end infrastructure solutions</h2>
+        
+        <div class="bento-grid">
+          <div class="bento-card" data-delay="0">
+            <div class="card-icon blue">⚡</div>
+            <h3>CI/CD Pipelines</h3>
+            <p>Automated build, test, and deployment workflows that catch bugs before they reach production.</p>
+            <div class="card-meta">GitHub Actions · GitLab CI · ArgoCD</div>
+          </div>
+          
+          <div class="bento-card" data-delay="1">
+            <div class="card-icon green">☁</div>
+            <h3>Cloud Architecture</h3>
+            <p>Scalable AWS, GCP, or Azure infrastructure designed for cost-efficiency and resilience.</p>
+            <div class="card-meta">Terraform · Pulumi · CloudFormation</div>
+          </div>
+          
+          <div class="bento-card large" data-delay="2">
+            <div class="card-icon yellow">◈</div>
+            <h3>Kubernetes & Container Orchestration</h3>
+            <p>Production-ready K8s clusters with auto-scaling, service mesh, and zero-downtime deployments. We handle the complexity so your team can deploy with confidence.</p>
+            <div class="card-meta">EKS · GKE · AKS · K3s</div>
+          </div>
+          
+          <div class="bento-card" data-delay="3">
+            <div class="card-icon red">◎</div>
+            <h3>Monitoring & Observability</h3>
+            <p>Complete visibility into your systems with custom dashboards and intelligent alerting.</p>
+            <div class="card-meta">Prometheus · Grafana · Datadog</div>
+          </div>
+          
+          <div class="bento-card" data-delay="4">
+            <div class="card-icon blue">⬡</div>
+            <h3>Security & Compliance</h3>
+            <p>Infrastructure security audits, secret management, and compliance automation.</p>
+            <div class="card-meta">Vault · SOPS · OPA</div>
+          </div>
+          
+          <div class="bento-card large" data-delay="5">
+            <div class="card-icon green">⟐</div>
+            <h3>Platform Engineering</h3>
+            <p>Internal developer platforms that boost team velocity. Self-service portals, standardized templates, and golden paths — built for your organization's specific needs and workflows.</p>
+            <div class="card-meta">Backstage · Port · Custom</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <h4>99.9%</h4>
+            <p>Uptime guaranteed</p>
+          </div>
+          <div class="stat-item">
+            <h4>40%</h4>
+            <p>Faster deployments</p>
+          </div>
+          <div class="stat-item">
+            <h4>24/7</h4>
+            <p>Monitoring active</p>
+          </div>
+          <div class="stat-item">
+            <h4>200+</h4>
+            <p>Projects delivered</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="workflow" id="workflow">
+      <div class="container">
+        <p class="section-label">Process</p>
+        <h2 class="section-title">How we work</h2>
+        
+        <div class="workflow-steps">
+          <div class="step">
+            <p class="step-num">01</p>
+            <h3>Discover</h3>
+            <p>We analyze your current infrastructure, identify bottlenecks, and define the target architecture aligned with your goals.</p>
+          </div>
+          
+          <div class="step">
+            <p class="step-num">02</p>
+            <h3>Build</h3>
+            <p>Infrastructure as code, automated pipelines, and monitoring — all tested and documented before deployment.</p>
+          </div>
+          
+          <div class="step">
+            <p class="step-num">03</p>
+            <h3>Operate</h3>
+            <p>We hand off with full documentation, runbooks, and ongoing support to keep everything running smoothly.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="contact">
+      <div class="container">
+        <p class="section-label">Get in touch</p>
+        <h2 class="section-title">Ready to modernize your infrastructure?</h2>
+        <div class="hero-btns" style="opacity: 1; transform: none;">
+          <a href="mailto:hello@devops.example" class="btn btn-primary">Tell us about your project</a>
+          <a href="#" class="btn btn-secondary">Schedule a call</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a href="#" class="logo">devops<span>.</span></a>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#workflow">Process</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <p class="footer-copy">&copy; 2026 DevOps Solutions. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll-triggered animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const delay = entry.target.dataset.delay || 0;
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, delay * 100);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.bento-card').forEach(card => {
+      observer.observe(card);
+    });
+  </script>
+</body>
+</html>
